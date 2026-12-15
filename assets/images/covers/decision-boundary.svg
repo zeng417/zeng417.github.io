@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 222">
+  <defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" fill="none" stroke="#a1bcca" opacity=".23"/></pattern></defs>
+  <path fill="#293948" d="M0 0h480v222H0z"/>
+  <path d="M87 46h312v150H87z" fill="url(#grid)"/>
+  <path d="M280 46h119v150H187c11-17 43-33 57-63 11-23 8-54 36-87z" fill="#d5a18f" opacity=".15"/>
+  <path d="M187 196c11-17 43-33 57-63 11-23 8-54 36-87" fill="none" stroke="#f3dac4" stroke-width="2" stroke-dasharray="6 5"/>
+  <path d="M87 46v150h312" fill="none" stroke="#aac6d3" stroke-opacity=".7" stroke-width="2"/>
+  <g fill="#9ad2d1"><circle cx="143" cy="84" r="4"/><circle cx="177" cy="91" r="5"/><circle cx="139" cy="121" r="4"/><circle cx="160" cy="140" r="5"/><circle cx="199" cy="105" r="4"/><circle cx="185" cy="129" r="4"/><circle cx="134" cy="153" r="4"/><circle cx="215" cy="125" r="4"/><circle cx="200" cy="148" r="5"/></g>
+  <g fill="#e5b093"><path d="m304 63 5 8h-10zm24 29 5 8h-10zm-41 2 5 8h-10zm23 33 5 8h-10zm45-17 5 8h-10zm10 31 5 8h-10zm-83 6 5 8h-10zm34 20 5 8h-10zm28-4 5 8h-10z"/></g>
+</svg>

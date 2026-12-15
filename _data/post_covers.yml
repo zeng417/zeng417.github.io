@@ -1,0 +1,39 @@
+tf2-coordinate-frames:
+  image: /assets/images/covers/frames.svg
+  label: TF2 / COORDINATE FRAMES
+amcl-localization:
+  image: /assets/images/covers/localize.svg
+  label: AMCL / LOCALIZATION
+dwb-tuning-playbook:
+  image: /assets/images/covers/paths.svg
+  label: DWB / LOCAL CONTROL
+nav2-path-planning:
+  image: /assets/images/covers/planner.svg
+  label: NAV2 / PATH PLANNING
+slam-mapping-intro:
+  image: /assets/images/covers/slam.svg
+  label: SLAM / MAPPING
+robot-navigation-modes:
+  image: /assets/images/covers/navigation-modes.svg
+  label: NAVIGATION / MODES
+tianyi25-fire-inspection-nav:
+  image: /assets/images/covers/inspection.svg
+  label: FIELD PROJECT / INSPECTION
+mqtt-protocol-intro:
+  image: /assets/images/covers/mqtt.svg
+  label: MQTT / PUB-SUB
+ros2-cheatsheet:
+  image: /assets/images/covers/notes.svg
+  label: ROS 2 / CLI CHEATSHEET
+ros2-node-topic-notes:
+  image: /assets/images/covers/ros-graph.svg
+  label: ROS 2 / NODES & TOPICS
+reinforcement-learning-explained:
+  image: /assets/images/covers/gridworld.svg
+  label: RL / GRIDWORLD
+deep-learning-not-a-black-box:
+  image: /assets/images/covers/neural-network.svg
+  label: DEEP LEARNING / LAYERS
+from-data-to-decision:
+  image: /assets/images/covers/decision-boundary.svg
+  label: MACHINE LEARNING / DECISION

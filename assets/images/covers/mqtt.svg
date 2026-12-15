@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 222">
+  <defs><pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#d9c696" opacity=".27"/></pattern></defs>
+  <path fill="#3b3631" d="M0 0h480v222H0z"/><path fill="url(#dots)" d="M0 0h480v222H0z"/>
+  <g fill="none" stroke="#e1c385" stroke-width="2" stroke-linecap="round">
+    <path d="M121 114h67m104 0h33l37-44m-37 44h37m-37 0 37 44" stroke-dasharray="4 6"/>
+    <path d="m181 109 7 5-7 5m174-51 7 2-1 8m-6 32 7 4-7 4m6 32 1 8-7-2"/>
+  </g>
+  <g fill="#4e433a" stroke="#dfbf8a" stroke-width="2">
+    <rect x="48" y="89" width="73" height="50" rx="6"/><rect x="190" y="78" width="102" height="72" rx="8"/>
+    <rect x="367" y="57" width="54" height="26" rx="5"/><rect x="367" y="101" width="54" height="26" rx="5"/><rect x="367" y="145" width="54" height="26" rx="5"/>
+  </g>
+  <path d="m50 94 34 27 35-27m96 5h52m-52 14h52m-52 14h52m115-57h24m-24 44h24m-24 44h24" fill="none" stroke="#dfbf8a" stroke-width="2"/>
+  <g fill="#f4d89f" font-family="monospace" font-size="11" text-anchor="middle" letter-spacing="1"><text x="84" y="160">PUBLISH</text><text x="241" y="173">BROKER</text><text x="394" y="192">SUBSCRIBE</text></g>
+</svg>

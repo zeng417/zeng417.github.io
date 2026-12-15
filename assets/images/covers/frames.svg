@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 222">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" fill="none" stroke="#82cdb8" stroke-opacity=".16"/></pattern>
+    <radialGradient id="bg" cx="65%" cy="40%" r="75%"><stop stop-color="#214942"/><stop offset="1" stop-color="#14282e"/></radialGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h480v222H0z"/><path fill="url(#grid)" d="M0 0h480v222H0z"/>
+  <g fill="none" stroke="#74baa9" opacity=".45">
+    <path d="m99 157 141-60 141 60-141 59zM131 171l141-60m-109 73 141-59m-108 73 141-60m-206 5 141 59m-109-73 141 59m-108-73 141 60"/>
+    <circle cx="240" cy="155" r="57" stroke-dasharray="3 5"/>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+    <path d="M240 155V47m-7 9 7-9 7 9" stroke="#f0d69a"/><path d="m240 155 96 40m-11 1 11-1-6-8" stroke="#9de1cc"/><path d="m240 155-96 40m6-8-6 8 11 1" stroke="#89bff0"/>
+    <path d="m240 155 62-63 56 27m-56-27 15-35" stroke="#e2e6d6" stroke-dasharray="4 6" opacity=".65"/>
+  </g>
+  <g fill="#f0d69a"><circle cx="240" cy="155" r="6"/><circle cx="302" cy="92" r="4"/></g>
+  <g fill="#c6e5df" font-family="monospace" font-size="11"><text x="250" y="51">Z</text><text x="342" y="201">X</text><text x="127" y="201">Y</text><text x="322" y="57">laser</text></g>
+</svg>

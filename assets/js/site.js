@@ -1,5 +1,18 @@
 (function () {
   var content = document.getElementById('post-content');
+  var moonChart = document.getElementById('moon-chart-image');
+  var replayMoon = document.getElementById('moon-chart-replay');
+
+  if (moonChart && replayMoon) {
+    var moonChartUrl = new URL(moonChart.src);
+    var replayCount = 0;
+    replayMoon.hidden = false;
+    replayMoon.addEventListener('click', function () {
+      replayCount += 1;
+      moonChartUrl.searchParams.set('replay', replayCount);
+      moonChart.src = moonChartUrl.href;
+    });
+  }
 
   // ===== 阅读进度条 =====
   var bar = document.getElementById('reading-progress-bar');
@@ -126,16 +139,22 @@
 
   // ===== 首页分类筛选 =====
   var chips = document.getElementById('filter-chips');
-  if (chips) {
-    chips.addEventListener('click', function (e) {
-      var btn = e.target.closest('.filter-chip');
-      if (!btn) return;
-      chips.querySelectorAll('.filter-chip').forEach(function (c) { c.classList.remove('is-active'); });
-      btn.classList.add('is-active');
-      var filter = btn.getAttribute('data-filter');
-      document.querySelectorAll('#post-grid .post-card').forEach(function (card) {
-        var show = filter === 'all' || card.getAttribute('data-category') === filter;
-        card.style.display = show ? '' : 'none';
+  var paginatedPosts = document.getElementById('paginated-posts');
+  var categoryGrid = document.getElementById('category-post-grid');
+  if (chips && paginatedPosts && categoryGrid) {
+    chips.addEventListener('click', function (event) {
+      var btn = event.target.closest('.filter-chip');
+      if (!btn || btn.getAttribute('aria-pressed') === 'true') return;
+      var templateId = btn.getAttribute('data-template');
+      var template = templateId && document.getElementById(templateId);
+      categoryGrid.replaceChildren();
+      if (template) categoryGrid.appendChild(template.content.cloneNode(true));
+      categoryGrid.hidden = !template;
+      paginatedPosts.hidden = !!template;
+      chips.querySelectorAll('.filter-chip').forEach(function (chip) {
+        var active = chip === btn;
+        chip.classList.toggle('is-active', active);
+        chip.setAttribute('aria-pressed', String(active));
       });
     });
   }

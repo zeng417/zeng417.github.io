@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 222">
+  <rect width="480" height="222" fill="#352c41"/>
+  <g fill="#44354c" stroke="#b89abb" stroke-opacity=".44">
+    <rect x="27" y="54" width="130" height="139" rx="10"/><rect x="175" y="54" width="130" height="139" rx="10"/><rect x="323" y="54" width="130" height="139" rx="10"/>
+  </g>
+  <g fill="none" stroke-width="2.5" stroke-linecap="round">
+    <path d="m54 144 75-58" stroke="#f2cea4" stroke-dasharray="3 6"/>
+    <path d="M197 150h44v-25h40V87m-84 54h35v-25h40V87" stroke="#b5cce0"/>
+    <path d="M344 150c28 13 26-47 61-42 17 3 21-2 25-20" stroke="#b8e0c7"/>
+  </g>
+  <rect x="369" y="123" width="25" height="20" rx="3" fill="#634e68" stroke="#b89abb"/>
+  <g fill="#f2cea4"><circle cx="54" cy="144" r="5"/><circle cx="129" cy="86" r="5"/></g>
+  <g fill="#b5cce0"><circle cx="197" cy="145" r="5"/><circle cx="276" cy="87" r="5"/></g>
+  <g fill="#b8e0c7"><circle cx="344" cy="150" r="5"/><circle cx="430" cy="88" r="5"/></g>
+  <g fill="#f1e0ec" font-family="monospace" font-size="11" text-anchor="middle" letter-spacing="1"><text x="92" y="177">POINT</text><text x="240" y="177">TRACK</text><text x="388" y="177">AUTO</text></g>
+</svg>

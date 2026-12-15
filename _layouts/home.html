@@ -2,108 +2,95 @@
 layout: default
 ---
 
-<!-- 欢迎横幅 -->
-<section class="hero">
-  <div class="hero-bg"></div>
-  <div class="container">
-    <div class="hero-profile">
-      <img class="hero-avatar" src="{{ site.author.avatar }}" alt="{{ site.author.name }}">
-      <div class="hero-profile-text">
-        <span class="hero-name">{{ site.author.name }}</span>
-        <span class="hero-bio">{{ site.author.bio }}</span>
+<section class="moon-hero" aria-labelledby="home-title">
+  <div class="container moon-hero-inner">
+    <div class="moon-hero-copy">
+      <p class="moon-kicker">个人技术博客 <span></span> ROBOTICS LOG</p>
+      <h1 id="home-title">{{ site.title }}</h1>
+      <p class="moon-hero-lead">用代码理解机器人，用实践检验想法。这里记录 ROS 2、导航与实机调试。</p>
+      <div class="moon-hero-actions">
+        <a class="moon-button" href="#latest">阅读文章 <span aria-hidden="true">↓</span></a>
+        <a class="moon-about-link" href="{{ '/about.html' | relative_url }}">关于我 <span aria-hidden="true">↗</span></a>
       </div>
     </div>
-    <h1 class="hero-title">{{ site.title }}</h1>
-    <p class="hero-subtitle">{{ site.description }}</p>
-    <div class="hero-social">
-      <a href="{{ site.social.links.first }}" target="_blank" rel="noopener" title="GitHub">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-      </a>
-      <a href="{{ '/archive.html' | relative_url }}" title="归档">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8v13H3V8M1 3h22v5H1zM10 12h4"/></svg>
-      </a>
-    </div>
-    <!-- 首页搜索 -->
-    <div class="home-search-wrap">
-      <form class="home-search" role="search" onsubmit="return false;">
-        <svg class="home-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input id="home-search-input" type="search" autocomplete="off"
-               placeholder="搜索文章：ROS2、MQTT、代价地图…" aria-label="搜索文章">
-        <button type="button" class="home-search-clear" id="home-search-clear" aria-label="清空搜索" hidden>&times;</button>
-      </form>
-      <p class="search-hint" id="home-search-hint">支持标题、标签、正文关键词，多个词用空格隔开</p>
+    <div class="moon-chart">
+      <div class="moon-chart-label"><span>FIG 01 / 月夜地图</span><span>MAP FRAME</span></div>
+      <div class="moon-chart-art">
+        <img id="moon-chart-image" src="{{ '/assets/images/moon-chart.svg' | relative_url }}?v={{ site.time | date: '%s' }}" alt="" width="600" height="350" fetchpriority="high">
+      </div>
+      <div class="moon-chart-label">
+        <span>01 · ROS 2 / NAVIGATION</span>
+        <button type="button" class="moon-chart-replay" id="moon-chart-replay" hidden><span aria-hidden="true">↻</span> 重播月升</button>
+      </div>
     </div>
   </div>
 </section>
 
-<div class="container">
-  <div class="search-results home-search-results" id="home-search-results" data-index="{{ '/search.json' | relative_url }}"></div>
-
-  <!-- 概览 + 分类筛选 -->
-  <div class="home-toolbar">
-    <div class="home-stats">
-      <span><strong>{{ site.posts.size }}</strong> 篇</span>
-      <span class="dot"></span>
-      <span>最近更新 {{ site.posts.first.date | date: '%Y-%m-%d' }}</span>
-    </div>
-    <div class="filter-chips" id="filter-chips">
-      <button class="filter-chip is-active" data-filter="all">全部</button>
-      {% for category in site.categories %}
-      <button class="filter-chip" data-filter="{{ category[0] | slugify }}">{{ category[0] }}<span class="chip-count">{{ category[1].size }}</span></button>
-      {% endfor %}
-    </div>
-  </div>
-
-  <div id="home-posts">
-  <!-- 文章卡片网格 -->
-  <div class="post-grid" id="post-grid">
-    {% for post in paginator.posts %}
-    <a class="post-card" href="{{ post.url | relative_url }}" data-category="{{ post.categories | first | slugify }}">
-      {% if post.image %}
-      <div class="post-card-cover">
-        <img src="{{ post.image | relative_url }}" alt="" loading="lazy">
+<section class="home-feed" id="latest" aria-labelledby="latest-title">
+  <div class="container">
+    <div class="home-feed-head">
+      <div>
+        <p class="moon-kicker">FIELD NOTES</p>
+        <h2 id="latest-title">最近文章</h2>
       </div>
-      {% endif %}
-      <div class="post-card-body">
-        <span class="post-card-category">{{ post.categories | first | default: '随笔' }}</span>
-        <h2 class="post-card-title">{{ post.title | escape }}</h2>
-        <p class="post-card-excerpt">
-          {% if post.description %}{{ post.description }}{% else %}{{ post.content | strip_html | truncate: 90 }}{% endif %}
-        </p>
-        <div class="post-card-meta">
-          <span class="meta-item">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg>
-            {{ post.date | date: '%Y-%m-%d' }}
-          </span>
-          <span class="meta-item">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-            {% assign chars = post.content | strip_html | size %}
-            {% assign read_time = chars | divided_by: 400 %}
-            {% if read_time < 1 %}{% assign read_time = 1 %}{% endif %}
-            {{ read_time }}min
-          </span>
+      <div class="home-search-wrap">
+        <form class="home-search" role="search" onsubmit="return false;">
+          <svg class="home-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="home-search-input" type="search" autocomplete="off"
+                 placeholder="搜索文章：ROS2、MQTT、代价地图…" aria-label="搜索文章" aria-describedby="home-search-hint">
+          <button type="button" class="home-search-clear" id="home-search-clear" aria-label="清空搜索" hidden>&times;</button>
+        </form>
+        <p class="search-hint" id="home-search-hint" role="status">支持标题、标签、正文关键词，多个词用空格隔开</p>
+      </div>
+    </div>
+
+    <div class="search-results home-search-results" id="home-search-results" data-index="{{ '/search.json' | relative_url }}"></div>
+
+    <div class="home-toolbar">
+      <div class="home-stats">
+        <span><strong>{{ site.posts.size }}</strong> 篇</span>
+        <span class="dot"></span>
+        <span>最近更新 {{ site.posts.first.date | date: '%Y-%m-%d' }}</span>
+      </div>
+      <div class="filter-chips" id="filter-chips">
+        <button type="button" class="filter-chip is-active" aria-pressed="true">全部</button>
+        {% for category in site.categories %}
+        <button type="button" class="filter-chip" data-template="category-posts-{{ forloop.index }}" aria-pressed="false">{{ category[0] }}<span class="chip-count">{{ category[1].size }}</span></button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div id="home-posts">
+      <div id="category-post-grid" class="post-grid" hidden></div>
+      <div id="paginated-posts">
+        <div class="post-grid" id="post-grid">
+          {% for post in paginator.posts %}
+          {% include post-card.html post=post %}
+          {% else %}
+          <p>还没有文章。</p>
+          {% endfor %}
         </div>
-      </div>
-    </a>
-    {% else %}
-    <div class="post-card">
-      <div class="post-card-body">
-        <p class="post-card-excerpt">还没有文章，快去 _posts 文件夹写第一篇吧！</p>
+
+        {% if paginator.total_pages > 1 %}
+        <div class="pagination">
+          {% if paginator.previous_page %}
+          <a href="{{ paginator.previous_page_path | relative_url }}#latest">← 上一页</a>
+          {% endif %}
+          <span>{{ paginator.page }} / {{ paginator.total_pages }}</span>
+          {% if paginator.next_page %}
+          <a href="{{ paginator.next_page_path | relative_url }}#latest">下一页 →</a>
+          {% endif %}
+        </div>
+        {% endif %}
       </div>
     </div>
+
+    {% for category in site.categories %}
+    <template id="category-posts-{{ forloop.index }}">
+      {% for post in category[1] %}
+      {% include post-card.html post=post %}
+      {% endfor %}
+    </template>
     {% endfor %}
   </div>
-
-  {% if paginator.total_pages > 1 %}
-  <div class="pagination">
-    {% if paginator.previous_page %}
-    <a href="{{ paginator.previous_page_path | relative_url }}">← 上一页</a>
-    {% endif %}
-    <span>{{ paginator.page }} / {{ paginator.total_pages }}</span>
-    {% if paginator.next_page %}
-    <a href="{{ paginator.next_page_path | relative_url }}">下一页 →</a>
-    {% endif %}
-  </div>
-  {% endif %}
-  </div>
-</div>
+</section>

@@ -40,9 +40,37 @@ layout: default
       <div class="post-detail-content" id="post-content">
         {{ content }}
       </div>
-      <aside class="post-toc" id="post-toc" hidden>
-        <p class="post-toc-title">目录</p>
-        <nav id="post-toc-nav" class="post-toc-nav"></nav>
+      <aside class="post-sidebar">
+        {% assign article_key = page.url | split: '/' | last %}
+        {% capture related_links %}
+          {% for related_key in site.data.related_posts[article_key] limit: 3 %}
+            {% assign related_url = related_key | prepend: '/posts/' | append: '/' %}
+            {% assign related_post = site.posts | where: 'url', related_url | first %}
+            {% if related_post and related_post.url != page.url %}
+            {% assign related_cover = site.data.post_covers[related_key] %}
+            {% assign related_image = related_post.image | default: related_cover.image %}
+            <li>
+              <a href="{{ related_post.url | relative_url }}">
+                {% if related_image %}
+                <img class="post-related-thumb" src="{{ related_image | relative_url }}" alt="" width="56" height="40" loading="lazy" decoding="async">
+                {% endif %}
+                <span>{{ related_post.title | escape }}</span>
+              </a>
+            </li>
+            {% endif %}
+          {% endfor %}
+        {% endcapture %}
+        {% assign related_links = related_links | strip %}
+        {% if related_links != '' %}
+        <nav class="post-related" aria-labelledby="post-related-title">
+          <h2 id="post-related-title">相关阅读</h2>
+          <ul>{{ related_links }}</ul>
+        </nav>
+        {% endif %}
+        <div class="post-toc" id="post-toc" hidden>
+          <p class="post-toc-title" id="post-toc-title">目录</p>
+          <nav id="post-toc-nav" class="post-toc-nav" aria-labelledby="post-toc-title"></nav>
+        </div>
       </aside>
     </div>
 

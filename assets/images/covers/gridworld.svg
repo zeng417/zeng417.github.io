@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 222">
+  <defs><pattern id="cells" width="42" height="32" patternUnits="userSpaceOnUse"><path d="M42 0H0v32" fill="none" stroke="#b6c892" opacity=".48"/></pattern></defs>
+  <path fill="#323d31" d="M0 0h480v222H0z"/>
+  <g transform="translate(93 47)">
+    <rect width="294" height="160" fill="url(#cells)" stroke="#a4b382" stroke-opacity=".54"/>
+    <rect x="252" width="42" height="32" fill="#c1bc69" opacity=".27"/>
+    <rect x="126" y="32" width="42" height="64" fill="#829176" opacity=".43"/>
+    <rect x="210" y="96" width="42" height="64" fill="#829176" opacity=".43"/>
+    <path d="M21 144h84v-32l84 0V16h84" fill="none" stroke="#dce1a3" stroke-width="2" stroke-dasharray="5 6"/>
+    <circle cx="21" cy="144" r="8" fill="#a8ccad" stroke="#24362f" stroke-width="2"/>
+    <path d="m273 7 2.8 6.1 6.2.6-4.6 4.4 1.4 6.3-5.8-3.2-5.8 3.2 1.4-6.3-4.6-4.4 6.2-.6z" fill="#f1d683"/>
+    <g fill="none" stroke="#e2e0a8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m57 139 6 5-6 5m126-84 6-6 6 6m28-54 6 5-6 5"/></g>
+  </g>
+</svg>

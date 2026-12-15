@@ -1,0 +1,27 @@
+{% assign card_post = include.post %}
+{% assign cover_key = card_post.url | split: '/' | last %}
+{% assign cover = site.data.post_covers[cover_key] %}
+{% assign cover_path = card_post.image | default: cover.image %}
+<a class="post-card" href="{{ card_post.url | relative_url }}">
+  {% if cover_path %}
+  <div class="post-card-cover">
+    <img src="{{ cover_path | relative_url }}" alt="" loading="lazy" decoding="async">
+    {% if cover.label and card_post.image == nil %}
+    <span class="post-cover-label" aria-hidden="true">{{ cover.label | escape }}</span>
+    {% endif %}
+  </div>
+  {% endif %}
+  <div class="post-card-body">
+    <span class="post-card-category">{{ card_post.categories | first | default: '随笔' }}</span>
+    <h3 class="post-card-title">{{ card_post.title | escape }}</h3>
+    <p class="post-card-excerpt">
+      {% if card_post.description %}{{ card_post.description }}{% else %}{{ card_post.content | strip_html | truncate: 90 }}{% endif %}
+    </p>
+    {% assign chars = card_post.content | strip_html | size %}
+    {% assign read_time = chars | divided_by: 400 | at_least: 1 %}
+    <div class="post-card-meta">
+      <time class="meta-item" datetime="{{ card_post.date | date_to_xmlschema }}">{{ card_post.date | date: '%Y-%m-%d' }}</time>
+      <span class="meta-item">约 {{ read_time }} 分钟</span>
+    </div>
+  </div>
+</a>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 222">
+  <defs><radialGradient id="bg"><stop stop-color="#473956"/><stop offset="1" stop-color="#302c43"/></radialGradient></defs>
+  <path fill="url(#bg)" d="M0 0h480v222H0z"/>
+  <g fill="none" stroke="#bcabd7" opacity=".45">
+    <path d="m90 89 102-28v126L90 89l102 56m-102-8 102-76m-102 76 102-34m-102 34 102 8m-102-8 102 50m-102-2 102-124m-102 124 102-82m-102 82 102-40m-102 40 102 2"/>
+    <path d="m192 61 101 21m-101-21 101 63m-101-63 101 105m-101-63 101-21m-101 21 101 21m-101-21 101 63m-101-21 101-63m-101 63 101-21m-101 21 101 21m-101 21 101-105m-101 105 101-63m-101 63 101-21m0-84 95 24m-95-24 95 68m-95-26 95-18m-95 18 95 26m-95 16 95-60m-95 60 95-16"/>
+  </g>
+  <path d="m90 137 102-34 101 63 95-60" fill="none" stroke="#f2c0c4" stroke-width="2.5" opacity=".85"/>
+  <g fill="#554265" stroke="#d4bfeb" stroke-width="2"><circle cx="90" cy="89" r="8"/><circle cx="90" cy="137" r="8"/><circle cx="90" cy="185" r="8"/><circle cx="192" cy="61" r="8"/><circle cx="192" cy="103" r="8"/><circle cx="192" cy="145" r="8"/><circle cx="192" cy="187" r="8"/><circle cx="293" cy="82" r="8"/><circle cx="293" cy="124" r="8"/><circle cx="293" cy="166" r="8"/><circle cx="388" cy="106" r="8"/><circle cx="388" cy="150" r="8"/></g>
+</svg>

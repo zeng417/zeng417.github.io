@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 350">
+  <style>
+    .route-light, .scout, .arrival { opacity: 0; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .moon-rise { animation: moonrise 8s cubic-bezier(.23, .55, .48, 1) both; }
+      .moon-halo { animation: moonlight 6.8s ease-in-out; }
+      .star { animation: starlight 2s ease-in-out 2; }
+      .star:nth-child(2) { animation-delay: .65s; }
+      .star:nth-child(3) { animation-delay: 1.2s; }
+      .route-light { animation: trace 5.4s linear .6s both; }
+      .scout { animation: traversal 5.4s linear .6s both; }
+      .arrival { transform-box: fill-box; transform-origin: center; animation: beacon 1.2s ease-out 5.5s; }
+    }
+
+    @keyframes moonrise {
+      from { transform: translateY(185px); }
+      to { transform: translateY(0); }
+    }
+    @keyframes moonlight {
+      0%, 100% { opacity: .7; }
+      46% { opacity: 1; }
+    }
+    @keyframes starlight {
+      0%, 100% { opacity: .55; }
+      50% { opacity: 1; }
+    }
+    @keyframes trace {
+      0% { stroke-dashoffset: 1; opacity: 0; }
+      4% { opacity: .8; }
+      88% { stroke-dashoffset: 0; opacity: .8; }
+      100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+    @keyframes traversal {
+      0%, 100% { opacity: 0; }
+      3%, 88% { opacity: 1; }
+    }
+    @keyframes beacon {
+      0% { opacity: .86; transform: scale(.7); }
+      100% { opacity: 0; transform: scale(2.6); }
+    }
+  </style>
+  <defs>
+    <path id="route" pathLength="1" d="M111 272 182 217l70 5 58 44 75-13 45-47 39-75"/>
+    <radialGradient id="sky" cx="63%" cy="35%" r="73%">
+      <stop stop-color="#234446"/>
+      <stop offset="1" stop-color="#111e28"/>
+    </radialGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#f5d699" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#f5d699" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="moon" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#fff3cc"/>
+      <stop offset="1" stop-color="#d0a96d"/>
+    </linearGradient>
+    <linearGradient id="mountain" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#24474b"/>
+      <stop offset="1" stop-color="#142933"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0v24" fill="none" stroke="#a2cec2" stroke-opacity=".14"/>
+    </pattern>
+    <clipPath id="disc"><circle cx="371" cy="111" r="61"/></clipPath>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h600v350H0z"/>
+  <path fill="url(#grid)" d="M0 0h600v350H0z"/>
+  <g fill="#e5f5dc">
+    <path class="star" opacity=".55" d="m121 65 2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+    <path class="star" opacity=".55" d="m518 69 1 4 4 1-4 1-1 4-1-4-4-1 4-1z"/>
+    <path class="star" opacity=".55" d="m203 112 1.5 5 5 1.5-5 1.5-1.5 5-1.5-5-5-1.5 5-1.5z"/>
+    <g opacity=".65"><circle cx="74" cy="125" r="1.2"/><circle cx="161" cy="94" r="1"/><circle cx="241" cy="59" r="1.2"/><circle cx="544" cy="105" r="1.5"/><circle cx="56" cy="56" r="1"/><circle cx="502" cy="159" r="1"/><circle cx="210" cy="34" r="1.2"/></g>
+  </g>
+  <g class="moon-rise">
+    <circle class="moon-halo" cx="371" cy="111" r="155" fill="url(#halo)" opacity=".7"/>
+    <g fill="none" stroke="#a0cbb9" opacity=".32">
+      <circle cx="371" cy="111" r="82"/>
+      <circle cx="371" cy="111" r="100" stroke-dasharray="2 5"/>
+      <path d="M371 2v25m0 168v33m-111-117h26m171 0h27M294 34l17 17m119 120 17 17m-152-1 17-17m119-119 17-17"/>
+    </g>
+    <circle cx="371" cy="111" r="61" fill="url(#moon)"/>
+    <g clip-path="url(#disc)">
+      <path fill="#9a744f" opacity=".17" d="m318 63 18-6 20 10 7 14-7 17-20 6-7 13-19-2-12-20zm45 55 26-16 19 4 9 16-6 18-14 3-16 18-19-5-11-12zm35-61 18 7 15 15-10 14-20-5-12-17z"/>
+      <g fill="none" stroke="#fff6da" opacity=".58">
+        <path d="M302 95c34-24 68-34 114-33M305 106c34-23 77-38 117-37m-108 61c37-27 84-43 127-44m-118 56c40-27 81-42 118-42m-108 58c36-24 75-41 111-37m-91 46c27-16 52-28 77-30"/>
+        <ellipse cx="371" cy="111" rx="28" ry="61" transform="rotate(27 371 111)"/>
+      </g>
+    </g>
+  </g>
+  <path fill="#1c3b43" stroke="#4d7370" stroke-width="1.2" d="m0 254 69-52 38 6 37-35 19 12 52-42 38 35 23 4 68 50 34-17 57 35 45-38 31 10 54-55 35 24v159H0z"/>
+  <path fill="url(#mountain)" stroke="#4b7971" stroke-width="1.2" d="m0 296 43-24 33 8 44-45 38 6 51-39 26 18 30 6 45 40 46 9 40-8 38 3 45-28 32 13 41-19 48 34v80H0z"/>
+  <g fill="none" stroke="#80b3a4" opacity=".29">
+    <path d="M0 319c67-29 100-4 151-32s68-51 101-29 65 57 126 40 88-27 135-19 58 37 87 24"/>
+    <path d="M0 331c67-29 100-4 151-29s68-52 101-30 65 57 126 40 88-27 135-19 58 37 87 24"/>
+    <path d="M0 345c67-29 100-4 151-29s68-52 101-30 65 57 126 40 88-27 135-19 58 37 87 24"/>
+    <path d="m159 194 55-44 29 28m-104 61 71-31 19 15m271-5 64-45 36 24"/>
+  </g>
+  <g fill="none" stroke-linecap="round">
+    <use href="#route" stroke="#9ce7c9" stroke-width="2" stroke-dasharray=".008 .012"/>
+    <use href="#route" class="route-light" stroke="#d9ffe6" stroke-width="2" stroke-dasharray="1"/>
+  </g>
+  <g fill="#142830" stroke="#9ce7c9" stroke-width="2">
+    <circle cx="111" cy="272" r="4"/><circle cx="182" cy="217" r="5"/><circle cx="385" cy="253" r="5"/><circle cx="469" cy="131" r="8"/>
+  </g>
+  <g class="scout">
+    <circle r="10" fill="#a5f5c6" opacity=".22"/>
+    <circle r="4" fill="#e8ffde"/>
+    <animateMotion begin=".6s" dur="4.752s" fill="freeze"><mpath href="#route"/></animateMotion>
+  </g>
+  <circle class="arrival" cx="469" cy="131" r="12" fill="none" stroke="#d9ffd9" stroke-width="1.8"/>
+  <g fill="#9ce7c9" font-family="monospace" font-size="10" letter-spacing="1">
+    <text x="43" y="270">BASE</text><text x="481" y="135">GOAL</text>
+  </g>
+  <path d="M23 40V23h17m520 0h17v17m0 270v17h-17m-520 0H23v-17" fill="none" stroke="#9dc5b5" opacity=".55"/>
+</svg>

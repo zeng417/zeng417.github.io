@@ -1,14 +1,14 @@
 # 站点信息
-title: 我的博客
-description: 记录学习的点点滴滴
+title: 醉月行
+description: 记录 ROS 2、机器人导航与工程排障
 url: "https://zeng417.github.io"
 baseurl: ""
 
 # 作者信息
 author:
-  name: zeng
+  name: 醉月行
   avatar: "/assets/images/touxiang.jpg"
-  bio: "记录学习与生活的点滴"
+  bio: "机器人开发笔记"
 
 # 时区与语言
 timezone: Asia/Shanghai
@@ -49,7 +49,7 @@ defaults:
       type: posts
     values:
       layout: post
-      author: zeng417
+      author: 醉月行
 
 # kramdown 配置
 kramdown:
@@ -61,7 +61,7 @@ kramdown:
 
 # 社交链接
 social:
-  name: zeng417
+  name: 醉月行
   links:
     - https://github.com/zeng417
 
