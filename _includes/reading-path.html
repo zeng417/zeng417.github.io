@@ -1,0 +1,17 @@
+<dialog id="reading-path" aria-labelledby="path-title">
+  <div class="path-heading">
+    <h2 id="path-title">机器人导航学习路线</h2>
+    <form method="dialog"><button aria-label="关闭学习路线" autofocus>{% include icon.html name='close' %}</button></form>
+  </div>
+  <ol>
+    {% for step in site.data.navigation_path %}
+      {% assign path_url = step[0] | prepend: '/posts/' | append: '/' %}
+      {% assign step_post = site.posts | where: 'url', path_url | first %}
+      {% if step_post %}
+      <li><a href="{{ step_post.url | relative_url }}">
+        <span>{{ step[1] }}</span>{{ step_post.title | escape }}{% include icon.html name='right' %}
+      </a></li>
+      {% endif %}
+    {% endfor %}
+  </ol>
+</dialog>

@@ -1,18 +1,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101b24">
+  <meta name="theme-color" content="#08182f">
   {%- seo -%}
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/moon-mark.svg' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
   <script>
     (function () {
-      // 支持 ?theme=dark / ?theme=light 覆盖，并记住选择
-      var param = new URLSearchParams(location.search).get('theme');
-      if (param === 'dark' || param === 'light') localStorage.setItem('theme', param);
-      var theme = localStorage.getItem('theme');
-      if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      var theme = new URLSearchParams(location.search).get('theme');
+      try {
+        if (theme === 'light' || theme === 'dark') localStorage.setItem('theme', theme);
+        else theme = localStorage.getItem('theme');
+      } catch (_) { /* 禁用本地存储时仍可切换主题 */ }
+      if (theme === 'dark') document.documentElement.dataset.theme = 'dark';
     })();
   </script>
 </head>

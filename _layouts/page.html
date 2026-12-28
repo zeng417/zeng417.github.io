@@ -1,13 +1,9 @@
 ---
 layout: default
 ---
-<article class="post-detail">
-  <div class="container">
-    <header class="post-detail-header">
-      <h1 class="post-detail-title">{{ page.title | escape }}</h1>
-    </header>
-    <div class="post-detail-content">
-      {{ content }}
-    </div>
-  </div>
+<article class="simple-page">
+  <header class="post-detail-header">
+    <h1>{{ page.title | escape }}</h1>
+  </header>
+  <div class="post-detail-content">{{ content }}</div>
 </article>

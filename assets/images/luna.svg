@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+  <defs>
+    <radialGradient id="light" cx="64%" cy="37%" r="68%">
+      <stop stop-color="#ffffef"/><stop offset=".87" stop-color="#fff1bf"/><stop offset="1" stop-color="#ffdf95"/>
+    </radialGradient>
+    <filter id="dust" x="-12%" y="-12%" width="124%" height="124%">
+      <feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="5" seed="6" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="26" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <clipPath id="disc"><circle cx="90" cy="90" r="88"/></clipPath>
+  </defs>
+  <circle cx="90" cy="90" r="90" fill="url(#light)"/>
+  <g clip-path="url(#disc)" fill="#edb97a" opacity=".43">
+    <g filter="url(#dust)">
+      <path d="M9 49 20 38l9 4 19-12 22 2 13 16-6 17-19 3-10 24-14 16-12-6-9-17L6 67zm63 25 9-11 14 9-6 9-8 14-23 9-6-6zM95 8l11 14 2 17-8 10 14 22 13 6 12-7-5-13-16-9 4-14 21-9zm41 66 11-14 12 3-1 17-14 7zM8 105l12 28 35 32 23 8-15-16-36-33-1-14z"/>
+      <circle cx="32" cy="119" r="8"/><circle cx="102" cy="86" r="8"/><circle cx="132" cy="98" r="5"/>
+    </g>
+  </g>
+</svg>

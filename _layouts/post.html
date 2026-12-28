@@ -5,43 +5,35 @@ layout: default
 
 <article class="post-detail">
   <div class="container">
+    {% assign article_key = page.url | split: '/' | last %}
+    {% assign cover = site.data.post_covers[article_key] %}
+    {% assign cover_image = page.image | default: cover.image %}
     <header class="post-detail-header">
-      <a class="post-detail-category" href="{{ '/tags.html' | relative_url }}#{{ page.categories | first | slugify }}">{{ page.categories | first | default: '随笔' }}</a>
-      <h1 class="post-detail-title">{{ page.title | escape }}</h1>
-      {% if page.description %}
-      <p class="post-detail-desc">{{ page.description }}</p>
-      {% endif %}
-      <div class="post-detail-meta">
-        <span class="meta-item">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          {{ page.author | default: site.author.name }}
-        </span>
-        <span class="meta-item">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg>
-          <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y-%m-%d' }}</time>
-        </span>
-        {% assign chars = page.content | strip_html | size %}
-        {% assign read_time = chars | divided_by: 400 %}
-        {% if read_time < 1 %}{% assign read_time = 1 %}{% endif %}
-        <span class="meta-item">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-          约 {{ read_time }} 分钟
-        </span>
+      <div>
+        {% for cat in page.categories %}
+        <a class="category" data-category="{{ cat | escape }}" href="{{ '/tags.html' | relative_url }}#{{ cat | slugify }}">{{ cat | escape }}</a>
+        {% endfor %}
+        {% if cover.label %}<span class="post-cover-label">{{ cover.label | escape }}</span>{% endif %}
+        <h1 class="post-detail-title"><span>{{ page.title | escape | replace: '：', '：</span><span>' | replace: '，', '，</span><span>' }}</span></h1>
+        {% if page.description %}<p class="post-detail-desc">{{ page.description | escape }}</p>{% endif %}
+        <div class="post-detail-meta">
+          <span>{{ page.author | default: site.author.name | escape }}</span>
+          <time datetime="{{ page.date | date_to_xmlschema }}">{% include icon.html name='calendar' %}{{ page.date | date: '%Y-%m-%d' }}</time>
+          <span>{% include icon.html name='clock' %}约 {{ page.content | strip_html | size | divided_by: 400 | at_least: 1 }} 分钟</span>
+        </div>
       </div>
+      {% if cover_image %}<img class="post-cover" src="{{ cover_image | relative_url }}" alt="" loading="lazy" fetchpriority="high">{% endif %}
     </header>
-
-    {% if page.image %}
-    <figure class="post-cover">
-      <img src="{{ page.image | relative_url }}" alt="{{ page.title | escape }}">
-    </figure>
-    {% endif %}
 
     <div class="post-body">
       <div class="post-detail-content" id="post-content">
         {{ content }}
       </div>
       <aside class="post-sidebar">
-        {% assign article_key = page.url | split: '/' | last %}
+        <div class="post-toc" id="post-toc" hidden>
+          <h2 id="post-toc-title">{% include icon.html name='list' %}文章目录<span id="progress-label"></span></h2>
+          <nav id="post-toc-nav" class="post-toc-nav" aria-labelledby="post-toc-title"></nav>
+        </div>
         {% capture related_links %}
           {% for related_key in site.data.related_posts[article_key] limit: 3 %}
             {% assign related_url = related_key | prepend: '/posts/' | append: '/' %}
@@ -67,23 +59,11 @@ layout: default
           <ul>{{ related_links }}</ul>
         </nav>
         {% endif %}
-        <div class="post-toc" id="post-toc" hidden>
-          <p class="post-toc-title" id="post-toc-title">目录</p>
-          <nav id="post-toc-nav" class="post-toc-nav" aria-labelledby="post-toc-title"></nav>
-        </div>
       </aside>
     </div>
 
     <footer class="post-detail-footer">
-      {% if page.categories.size > 0 %}
-      <div class="post-tags">
-        {% for cat in page.categories %}
-        <a class="tag-chip" href="{{ '/tags.html' | relative_url }}#{{ cat | slugify }}">{{ cat }}</a>
-        {% endfor %}
-      </div>
-      {% endif %}
-
-      <nav class="post-nav">
+      <nav class="post-nav" aria-label="相邻文章">
         {% if page.previous %}
         <a class="post-nav-item post-nav-prev" href="{{ page.previous.url | relative_url }}">
           <span class="post-nav-label">← 上一篇</span>

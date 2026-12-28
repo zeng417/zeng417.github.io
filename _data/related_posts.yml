@@ -1,3 +1,6 @@
+yolo11-obb-voice-coil: [deep-learning-not-a-black-box, from-data-to-decision, home-object-ledger]
+home-object-ledger: [tianyi25-fire-inspection-nav, tf2-coordinate-frames, amcl-localization]
+mqtt-protocol-intro: [ros2-node-topic-notes, ros2-cheatsheet]
 tf2-coordinate-frames: [amcl-localization, slam-mapping-intro, nav2-path-planning]
 amcl-localization: [tf2-coordinate-frames, slam-mapping-intro, nav2-path-planning]
 dwb-tuning-playbook: [nav2-path-planning, amcl-localization, tf2-coordinate-frames]

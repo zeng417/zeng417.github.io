@@ -13,11 +13,15 @@ bundle exec jekyll serve
 
 访问 http://127.0.0.1:4000 预览。
 
+### 只在本地审阅旧文修订稿
+
+安装上述依赖后，运行 `python3 _scripts/preview_revisions.py`，打开终端显示的本机地址。脚本只在临时目录里用 `_drafts/<slug>.md` 替换对应的 `_posts/YYYY-MM-DD-<slug>.md`，不修改原文、不加载评论、不展示未发表的新稿。修改后重新运行，按 `Ctrl+C` 退出。不要给这些同名修订稿直接用 `--drafts`，否则会与原文生成相同的网址。
+
 ## 写文章
 
 在 `_posts` 目录下新建文件，命名格式 `YYYY-MM-DD-标题.md`。
 
-首页卡片使用每篇文章独立的封面：可以在 `_data/post_covers.yml` 以文章的 URL 末段为键配置 `image` 和 `label`，也可以在文章 front matter 中用 `image` 指定封面（同时用于文章页）。没有配置时不显示通用封面，以免多篇文章看起来一样。
+首页卡片使用每篇文章独立的封面：可以在 `_data/post_covers.yml` 以文章的 URL 末段为键配置 `image` 和 `label`，也可以在文章 front matter 中用 `image` 指定封面（同时用于文章页）。未配图时，首页按分类和日期显示文字封面。`label` 显示在文章页分类旁。首页的机器人导航学习路线在 `_data/navigation_path.yml` 中维护，每一项依次是文章链接末段和步骤名称。
 
 可在 `_data/related_posts.yml` 为指定文章配置最多三篇「相关阅读」。键和列表项都使用文章链接的 URL 末段，不含前后的斜杠；未配置的文章不显示推荐。
 

@@ -3,12 +3,14 @@ layout: post
 title: "ROS 2 中的节点与话题学习笔记"
 date: 2026-10-10 10:00:00 +0800
 categories: ROS2
-description: "Ubuntu 22.04 + ROS 2 Humble 环境下，节点与话题的核心概念、常用命令和 Python 发布订阅实战示例。"
+description: "从小乌龟的速度指令追到位姿反馈，再写一对 Python 节点，练习用 ROS 2 Humble 的命令分清「看得到话题」和「收得到消息」"
 ---
 
-> 适用环境：Ubuntu 22.04 + ROS 2 Humble
-> 适合读者：已经安装 ROS 2，正在学习节点、话题和 Python 发布/订阅通信的初学者。
-> 本文结合 ROS 2 Humble 的常见使用场景，整理节点与话题的核心概念、命令和实践示例。
+按一下方向键，小乌龟动了。你在终端里看到两个话题：`/turtle1/cmd_vel` 和 `/turtle1/pose`。哪个在发指令，哪个在报位置？松开手，哪个还在更新？
+
+> **话题列表里有名字，不等于现在有人发消息。** 下面先追一遍指令和反馈，再自己写一对收发字符串的节点。
+
+适用环境：Ubuntu 22.04 + ROS 2 Humble。每个新终端先执行 `source /opt/ros/humble/setup.bash`。小乌龟示例需要能显示图形窗口；以下速度指令只在隔离的 Turtlesim 仿真中练习。
 
 ## 1. ROS 2 的基本通信结构
 
@@ -100,7 +102,7 @@ ros2 run turtlesim turtlesim_node --ros-args --remap __node:=my_turtle
 2. **消息类型**：例如 `sensor_msgs/msg/LaserScan`、`geometry_msgs/msg/Twist`。
 3. **发布与订阅关系**：哪些节点发布，哪些节点订阅。
 
-通信双方需要使用兼容的消息类型；如果类型不一致，通常无法建立正常的消息通信。
+话题名和消息类型对上以后，还要看 QoS（服务质量）是否兼容。比如发布者只提供 `BEST_EFFORT`，订阅者却要求 `RELIABLE`，双方就匹配不上。
 
 ### 3.2 常见通信拓扑
 
@@ -147,7 +149,7 @@ ros2 topic info /turtle1/cmd_vel --verbose
 ros2 topic echo /turtle1/pose
 ```
 
-该命令会持续打印收到的消息。按 `Ctrl+C` 停止。
+把焦点切回键盘控制终端，按一下方向键，再松开。`/turtle1/pose` 会继续报告位姿，即使数值不再变化。按 `Ctrl+C` 停掉观察命令，再运行 `ros2 topic echo /turtle1/cmd_vel`，回到键盘控制终端再按一次。现在看到的是速度指令，不是乌龟的实际位置。
 
 ### 4.4 查看消息类型
 
@@ -246,7 +248,7 @@ def main(args=None):
         pass
     finally:
         node.destroy_node()
-        rclpy.shutdown()
+        rclpy.try_shutdown()
 
 
 if __name__ == '__main__':
@@ -292,7 +294,7 @@ def main(args=None):
         pass
     finally:
         node.destroy_node()
-        rclpy.shutdown()
+        rclpy.try_shutdown()
 
 
 if __name__ == '__main__':
@@ -363,7 +365,7 @@ talker 节点
 listener 节点
 ```
 
-话题不是某个节点的"私有变量"，而是通信图中的命名通道。发布者和订阅者通过话题名称及消息类型匹配来进行通信。
+试着只停掉 `talker`，让 `listener` 继续跑。再查 `ros2 topic info /chatter`，等发现信息更新，发布者数会变成 0，订阅者还在。这就是为什么**话题还在，终端却安静了**。
 
 在真实机器人中也可以用同样的思路分析：
 
@@ -413,19 +415,19 @@ listener 节点
 4. 自己创建 Python 发布者和订阅者，让它们通过 `chatter` 通信。
 5. 回到自己的 Gazebo / RViz 仿真项目，用同样的命令检查实际节点和话题。
 
-学习重点不是背住所有命令，而是能够回答三个问题：**哪个节点发布数据？数据通过哪个话题传递？哪个节点订阅并处理数据？**
+把这次练习总结成三个问题：**哪个节点发布数据？数据通过哪个话题传递？哪个节点订阅并处理数据？**
 
 ## 9. 参考博客
 
 本文为综合整理和重新编写，示例经过简化；具体实现细节请以自己的 ROS 2 Humble 环境测试结果为准。
 
 1. 鱼香 ROS：《〖ROS2机器人入门到实战〗ROS2节点介绍》
-   https://blog.csdn.net/qq_27865227/article/details/131365956
+   <https://blog.csdn.net/qq_27865227/article/details/131365956>
 2. CSDN 博主：《ROS2教程 04 话题Topic》
-   https://blog.csdn.net/m0_56661101/article/details/124863457
+   <https://blog.csdn.net/m0_56661101/article/details/124863457>
 3. AtomGit / GitCode 页面：《ROS2 入门教程------理解话题（Topic）：从零到实战的完整指南》
-   https://gitcode.csdn.net/6a28cc3e10ee7a33f279fb47.html
+   <https://gitcode.csdn.net/6a28cc3e10ee7a33f279fb47.html>
 4. 博客园 ljbguanli：《〖ROS2学习笔记〗话题通信篇：python话题订阅与发布 - 详解》
-   https://www.cnblogs.com/ljbguanli/p/19165276
+   <https://www.cnblogs.com/ljbguanli/p/19165276>
 
 其中，节点基础、常用话题命令和 Python 发布—订阅的内容进行了归纳整合；本文并非对原文的逐段复制。

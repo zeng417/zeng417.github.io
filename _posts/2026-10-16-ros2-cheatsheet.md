@@ -3,14 +3,21 @@ layout: post
 title: "ROS 2 速查手册：节点、话题、服务与参数一次搞定"
 date: 2026-10-16 10:00:00 +0800
 categories: ROS2
-description: "ROS 2 Humble 核心概念与实战速查：节点、话题、服务、参数、Launch 文件，附 Python 和 C++ 最简模板。"
+description: "ROS 2 Humble 速查：节点、话题、服务、参数怎么查，Python 和 C++ 怎么写，Launch 传的值又该去哪里核对"
 ---
 
 学 ROS 2 的时候，最头疼的不是某个概念难，而是东西太散——节点、话题、服务、参数、Launch，每个都记一点，但真要写代码的时候，又想不起来完整的写法。
 
 这篇笔记把 ROS 2 Humble 最常用的四块内容整合到一起：**节点、话题、服务、参数**。从概念到命令行，再到 Python 和 C++ 的最简模板，最后附上常见坑点排查。可以当速查手册用，需要的时候翻一翻。
 
-> 适用环境：ROS 2 Humble（Ubuntu 22.04 / Docker 中的 Humble 均适用）
+> 适用环境：ROS 2 Humble（Ubuntu 22.04 / Docker）。命令按用途分组，`echo`、`hz`、`bw` 等会持续运行，按 `Ctrl+C` 退出后再试下一条。
+
+| 你现在卡在哪里？ | 先查这一项 |
+| --- | --- |
+| 程序启动了，找不到节点 | `ros2 node list`，核对实际节点名 |
+| 看得到话题，收不到数据 | `ros2 topic info /chatter --verbose`，看发布者数量和 QoS |
+| 客户端一直等服务 | `ros2 service list -t`，同时核对名称和接口类型 |
+| Launch 传了值，效果没变 | `ros2 param get /config_node speed_limit`，先确认节点读到的值 |
 
 ---
 
@@ -38,7 +45,7 @@ description: "ROS 2 Humble 核心概念与实战速查：节点、话题、服�
 ### Topic、Service、Parameter 怎么选？
 
 - **Topic**：持续、异步的数据流。发布者不必知道订阅者是谁。
-- **Service**：一次请求对应一次响应。适合"查一下""执行一个短操作并返回结果"。
+- **Service**：一次请求对应一次响应。适合「查一下」或「执行一个短操作并返回结果」。
 - **Parameter**：保存节点运行配置。用来改阈值、速度、模式等，不是高频数据通道。
 - **Launch**：负责组织启动过程，不是节点间的通信机制。
 
@@ -92,7 +99,7 @@ source install/setup.bash
 ```bash
 ros2 node list                 # 查看正在运行的节点
 ros2 node info /talker         # 查看节点的发布、订阅、服务等信息
-ros2 run <包名> <可执行文件名>  # 启动一个可执行节点
+# 语法：ros2 run <包名> <可执行文件名>
 ```
 
 ### 3. 创建功能包
@@ -100,10 +107,10 @@ ros2 run <包名> <可执行文件名>  # 启动一个可执行节点
 ```bash
 # Python 包
 cd ~/dev_ws/src
-ros2 pkg create --build-type ament_python py_node_demo --dependencies rclpy std_msgs
+ros2 pkg create --build-type ament_python py_node_demo --dependencies rclpy std_msgs std_srvs launch launch_ros
 
 # C++ 包
-ros2 pkg create --build-type ament_cmake cpp_node_demo --dependencies rclcpp std_msgs
+ros2 pkg create --build-type ament_cmake cpp_node_demo --dependencies rclcpp std_msgs std_srvs
 ```
 
 - Python 用 `rclpy`，C++ 用 `rclcpp`
@@ -127,9 +134,13 @@ class HelloNode(Node):
 def main(args=None):
     rclpy.init(args=args)
     node = HelloNode()
-    rclpy.spin(node)
-    node.destroy_node()
-    rclpy.shutdown()
+    try:
+        rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        node.destroy_node()
+        rclpy.try_shutdown()
 
 if __name__ == '__main__':
     main()
@@ -171,7 +182,7 @@ int main(int argc, char * argv[])
 }
 ```
 
-`CMakeLists.txt` 至少配置：
+保留生成的 `CMakeLists.txt` 里的 `cmake_minimum_required` 和 `project`。对照下面的片段补目标和安装规则，已有的 `find_package` 不必重复，最后只留一次 `ament_package()`：
 
 ```cmake
 find_package(ament_cmake REQUIRED)
@@ -246,9 +257,13 @@ class Talker(Node):
 def main(args=None):
     rclpy.init(args=args)
     node = Talker()
-    rclpy.spin(node)
-    node.destroy_node()
-    rclpy.shutdown()
+    try:
+        rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        node.destroy_node()
+        rclpy.try_shutdown()
 
 if __name__ == '__main__':
     main()
@@ -273,9 +288,13 @@ class Listener(Node):
 def main(args=None):
     rclpy.init(args=args)
     node = Listener()
-    rclpy.spin(node)
-    node.destroy_node()
-    rclpy.shutdown()
+    try:
+        rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        node.destroy_node()
+        rclpy.try_shutdown()
 
 if __name__ == '__main__':
     main()
@@ -387,14 +406,16 @@ ros2 interface show std_srvs/srv/Trigger
 服务命令速查：
 
 ```bash
-ros2 service list
-ros2 service type /some_service
-ros2 service info /some_service
-ros2 service call /some_service std_srvs/srv/Trigger "{}"
-ros2 interface show std_srvs/srv/Trigger
+ros2 service list -t
+ros2 service find std_srvs/srv/SetBool
+# 启动下一节的示例服务端后，再在另一个终端执行：
+ros2 service type /set_enabled
+ros2 service call /set_enabled std_srvs/srv/SetBool "{data: true}"
 ```
 
 ### 3. Python 服务端与客户端模板
+
+把两个文件放在同一目录，两个终端分别加载 Humble 环境，进入该目录。先运行 `python3 set_bool_server.py`，再运行 `python3 set_bool_client.py`。客户端只发一次请求，打印响应后退出；服务端继续等下一次请求。
 
 **服务端 `set_bool_server.py`**：
 
@@ -407,9 +428,9 @@ class SetBoolServer(Node):
     def __init__(self):
         super().__init__('set_bool_server')
         self.enabled = False
-        self.srv = self.create_service(SetBool, '/set_enabled', self.handle)
+        self.srv = self.create_service(SetBool, '/set_enabled', self.handle_request)
 
-    def handle(self, request, response):
+    def handle_request(self, request, response):
         self.enabled = request.data
         response.success = True
         response.message = f'enabled={self.enabled}'
@@ -419,9 +440,13 @@ class SetBoolServer(Node):
 def main(args=None):
     rclpy.init(args=args)
     node = SetBoolServer()
-    rclpy.spin(node)
-    node.destroy_node()
-    rclpy.shutdown()
+    try:
+        rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        node.destroy_node()
+        rclpy.try_shutdown()
 
 if __name__ == '__main__':
     main()
@@ -440,28 +465,31 @@ class SetBoolClient(Node):
         self.cli = self.create_client(SetBool, '/set_enabled')
 
     def send_request(self, value):
-        while not self.cli.wait_for_service(timeout_sec=1.0):
-            self.get_logger().info('Waiting for service...')
+        if not self.cli.wait_for_service(timeout_sec=5.0):
+            raise TimeoutError('找不到 /set_enabled 服务')
         request = SetBool.Request()
         request.data = value
         future = self.cli.call_async(request)
-        future.add_done_callback(self.done)
-
-    def done(self, future):
-        try:
-            response = future.result()
-            self.get_logger().info(
-                f'success={response.success}, message={response.message}')
-        except Exception as exc:
-            self.get_logger().error(str(exc))
+        rclpy.spin_until_future_complete(self, future, timeout_sec=5.0)
+        if not future.done():
+            raise TimeoutError('等待响应超时，请核对实际状态')
+        return future.result()
 
 def main(args=None):
     rclpy.init(args=args)
     node = SetBoolClient()
-    node.send_request(True)
-    rclpy.spin(node)
-    node.destroy_node()
-    rclpy.shutdown()
+    try:
+        response = node.send_request(True)
+        node.get_logger().info(
+            f'success={response.success}, message={response.message}')
+    except TimeoutError as exc:
+        node.get_logger().error(str(exc))
+        raise SystemExit(1)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        node.destroy_node()
+        rclpy.try_shutdown()
 
 if __name__ == '__main__':
     main()
@@ -520,7 +548,7 @@ int64 sum
 
 接口包需要用 `rosidl_default_generators` 生成代码，在 `package.xml` / `CMakeLists.txt` 中声明依赖。实际项目中通常把自定义消息、服务、动作接口放在**单独的接口包**里，避免业务包耦合。
 
-> 💡 **排坑**：服务端和客户端必须同名、类型兼容。服务没启动时客户端要等待或处理超时。不要在服务回调里做长时间阻塞操作。
+> 💡 **排坑**：客户端请求的**服务名**要和服务端提供的一致，类型也要匹配。两个节点的名字不用相同。服务没启动时客户端要等待或处理超时。不要在服务回调里做长时间阻塞操作。
 
 ---
 
@@ -537,13 +565,15 @@ ros2 param list /my_node
 ros2 param get /my_node use_sim_time
 ros2 param describe /my_node use_sim_time
 ros2 param set /my_node use_sim_time false
-ros2 param dump /my_node
+ros2 param dump /my_node > params.yaml  # 写入当前目录，先确认没有同名文件
 ros2 param load /my_node params.yaml
 ```
 
 节点必须正在运行、参数已声明，才能查询或设置。`ros2 param set` 改的是运行中的值；要持久保存，用 YAML 文件在启动时加载。
 
 ### 3. Python 参数示例
+
+把下面的代码保存到 `py_node_demo/py_node_demo/config_node.py`。它只在启动时读取并打印一次参数，后面改值不会自动再打印。
 
 ```python
 import rclpy
@@ -559,9 +589,13 @@ class ConfigNode(Node):
 def main(args=None):
     rclpy.init(args=args)
     node = ConfigNode()
-    rclpy.spin(node)
-    node.destroy_node()
-    rclpy.shutdown()
+    try:
+        rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        node.destroy_node()
+        rclpy.try_shutdown()
 
 if __name__ == '__main__':
     main()
@@ -605,7 +639,7 @@ Launch 可以一次启动多个节点、传递参数、设置命名空间和重�
 
 ### 2. 最简 Launch 模板
 
-`launch/demo.launch.py`：
+在 `py_node_demo` 包根目录下创建 `launch/demo.launch.py`。先启动第三节的 `hello_node`：
 
 ```python
 from launch import LaunchDescription
@@ -622,15 +656,17 @@ def generate_launch_description():
     ])
 ```
 
-运行：
+先按下方说明安装 Launch 文件、重新构建并加载工作空间，再运行：
 
 ```bash
 ros2 launch py_node_demo demo.launch.py
 ```
 
-使用前需要在 Python 包中安装 `launch/` 文件（`setup.py` 配置 `data_files`），并确保包已编译和加载。
+如果提示找不到文件，检查 `setup.py` 的 `data_files` 列表中有没有这一项：`('share/' + package_name + '/launch', ['launch/demo.launch.py'])`。保留原有的资源索引和 `package.xml` 两项。修改后回工作空间根目录重新编译并加载环境。
 
 ### 3. 通过 Launch 传参
+
+第三节的 `hello_node` 只打印问候语，没有声明 `speed_limit`。这次改用第六节的 `config_node`。在 `setup.py` 的 `console_scripts` 列表里追加 `'config_node = py_node_demo.config_node:main',`，把 `demo.launch.py` 改成：
 
 ```python
 from launch import LaunchDescription
@@ -640,18 +676,27 @@ def generate_launch_description():
     return LaunchDescription([
         Node(
             package='py_node_demo',
-            executable='hello_node',
-            name='hello_node',
+            executable='config_node',
+            name='config_node',
             parameters=[{'speed_limit': 1.5}],
             output='screen',
         ),
     ])
 ```
 
-也可以从 YAML 文件加载：
+```bash
+cd ~/dev_ws
+colcon build --packages-select py_node_demo
+source install/setup.bash
+ros2 launch py_node_demo demo.launch.py
+```
+
+如果日志里打印 `speed_limit=1.5`，而不是默认的 `1.0`，说明覆盖生效了。另开终端加载 Humble，执行 `ros2 param get /config_node speed_limit` 再核对一次。
+
+如果要从 YAML 读取，把上面的 `parameters` 改成 `parameters=['/实际路径/params.yaml']`，把路径换成你自己的绝对路径。文件内容如下：
 
 ```yaml
-hello_node:
+config_node:
   ros__parameters:
     speed_limit: 1.5
 ```

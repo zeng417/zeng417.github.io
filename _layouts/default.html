@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="{{ site.lang | default: 'zh-CN' }}">
 {% include head.html %}
-<body>
+<body{% if page.layout == 'home' and paginator.page == 1 %} class="front"{% endif %}>
   {% include header.html %}
-  <main>
+  <main id="main">
     {{ content }}
   </main>
   {% include footer.html %}
   <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  {% if page.layout == 'home' or page.layout == 'post' %}
+  <script src="{{ '/assets/js/' | append: page.layout | append: '.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  {% endif %}
 </body>
 </html>

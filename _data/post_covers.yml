@@ -1,39 +1,45 @@
+yolo11-obb-voice-coil:
+  image: /assets/images/covers/voice-coil.webp
+  label: YOLO11 / VISUAL INSPECTION
+home-object-ledger:
+  image: /assets/images/covers/ledger.webp
+  label: HOME ROBOT / OBJECT MEMORY
 tf2-coordinate-frames:
-  image: /assets/images/covers/frames.svg
+  image: /assets/images/covers/frames.webp
   label: TF2 / COORDINATE FRAMES
 amcl-localization:
-  image: /assets/images/covers/localize.svg
+  image: /assets/images/covers/localize.webp
   label: AMCL / LOCALIZATION
 dwb-tuning-playbook:
-  image: /assets/images/covers/paths.svg
+  image: /assets/images/covers/paths.webp
   label: DWB / LOCAL CONTROL
 nav2-path-planning:
-  image: /assets/images/covers/planner.svg
+  image: /assets/images/covers/planner.webp
   label: NAV2 / PATH PLANNING
 slam-mapping-intro:
-  image: /assets/images/covers/slam.svg
+  image: /assets/images/covers/slam.webp
   label: SLAM / MAPPING
 robot-navigation-modes:
-  image: /assets/images/covers/navigation-modes.svg
+  image: /assets/images/covers/navigation-modes.webp
   label: NAVIGATION / MODES
 tianyi25-fire-inspection-nav:
-  image: /assets/images/covers/inspection.svg
+  image: /assets/images/covers/inspection.webp
   label: FIELD PROJECT / INSPECTION
 mqtt-protocol-intro:
-  image: /assets/images/covers/mqtt.svg
+  image: /assets/images/covers/mqtt.webp
   label: MQTT / PUB-SUB
 ros2-cheatsheet:
-  image: /assets/images/covers/notes.svg
+  image: /assets/images/covers/notes.webp
   label: ROS 2 / CLI CHEATSHEET
 ros2-node-topic-notes:
-  image: /assets/images/covers/ros-graph.svg
+  image: /assets/images/covers/ros-graph.webp
   label: ROS 2 / NODES & TOPICS
 reinforcement-learning-explained:
-  image: /assets/images/covers/gridworld.svg
+  image: /assets/images/covers/gridworld.webp
   label: RL / GRIDWORLD
 deep-learning-not-a-black-box:
-  image: /assets/images/covers/neural-network.svg
+  image: /assets/images/covers/neural-network.webp
   label: DEEP LEARNING / LAYERS
 from-data-to-decision:
-  image: /assets/images/covers/decision-boundary.svg
+  image: /assets/images/covers/decision-boundary.webp
   label: MACHINE LEARNING / DECISION
