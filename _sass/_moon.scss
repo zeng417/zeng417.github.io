@@ -34,7 +34,8 @@
   left: 57.7%;
   border-radius: 50%;
   box-shadow: 0 0 12px #fffada88, 0 0 46px #ffe5ae77, 0 0 105px 20px #ffd98b33;
-  animation: moon-rise 2.6s cubic-bezier(.18,.64,.29,1) both;
+  // 行程随月亮直径增大；前段缓起，中段匀速，临近最高点再收慢。
+  animation: moon-rise 10s cubic-bezier(.32,.22,.61,1) both;
   img { display: block; width: 100%; height: auto; }
 }
 @keyframes moon-rise {
@@ -364,8 +365,12 @@ dialog {
 .post-card mark { color: #563600; background: #ffe5a6; border-radius: 3px; }
 .home-feed-head:has(+ [hidden]) { margin-bottom: 1.5rem; }
 @media (min-width: 1600px) {
+  .moon-rise { animation-duration: 12s; }
   .moon-hero-inner { min-height: clamp(480px,27.5vw,582px); }
   .moon-scene { transform: translateY(-45%); }
+}
+@media (min-width: 2200px) {
+  .moon-rise { animation-duration: 14s; }
 }
 @media (min-width: 2550px) {
   .moon-scene {
@@ -389,6 +394,7 @@ dialog {
   .moon-scene { width: 1240px; right: calc((100% - 1240px) * .42); }
 }
 @media (max-width: 990px) {
+  .moon-rise { animation-duration: 9s; }
   .moon-scene { width: 1100px; right: -95px; top: 56%; }
   .moon-hero-inner { min-height: 380px; }
   .moon-scene::after { background: linear-gradient(#03122b,transparent 22%),linear-gradient(90deg,#03122b99,transparent 62%); }
@@ -397,6 +403,7 @@ dialog {
   .filter-chips { gap: 6px; button { padding-inline: 12px; } }
 }
 @media (max-width: 760px) {
+  .moon-rise { animation-duration: 8s; }
   .moon-scene { width: 920px; right: -76px; top: auto; bottom: 0; transform: none; }
   .moon-hero-inner { min-height: 344px; }
   .moon-hero h1 { font-size: 3.5rem; }
